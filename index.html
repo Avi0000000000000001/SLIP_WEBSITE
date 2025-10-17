@@ -226,6 +226,12 @@
         
         <button class="btn" id="generateBtn" disabled>Generate PDF Slips</button>
         
+        <div style="text-align: center; margin-top: 15px;">
+            <button class="btn" id="downloadSampleBtn" style="background: #28a745; width: auto; padding: 12px 30px;">
+                📥 Download Sample Excel File
+            </button>
+        </div>
+        
         <div class="progress" id="progress">
             <div class="progress-bar" id="progressBar">0%</div>
         </div>
@@ -261,6 +267,85 @@
         const recordCount = document.getElementById('recordCount');
         const progress = document.getElementById('progress');
         const progressBar = document.getElementById('progressBar');
+        const downloadSampleBtn = document.getElementById('downloadSampleBtn');
+        
+        // Download sample Excel file
+        downloadSampleBtn.addEventListener('click', () => {
+            const sampleData = [
+                {
+                    'order_id': '12345',
+                    'name': 'Ram Kumar Sharma',
+                    'address': '123, Main Street, Gandhi Nagar',
+                    'city': 'Varanasi',
+                    'state': 'Uttar Pradesh',
+                    'pincode': '221001',
+                    'mobile': '9876543210'
+                },
+                {
+                    'order_id': '12346',
+                    'name': 'Sita Devi',
+                    'address': 'House No. 45, Shivaji Road, Nehru Colony',
+                    'city': 'Gorakhpur',
+                    'state': 'Uttar Pradesh',
+                    'pincode': '273005',
+                    'mobile': '9876543211'
+                },
+                {
+                    'order_id': '12347',
+                    'name': 'Mohan Lal Gupta',
+                    'address': 'Flat 302, Building A, Ram Nagar',
+                    'city': 'Lucknow',
+                    'state': 'Uttar Pradesh',
+                    'pincode': '226001',
+                    'mobile': '9876543212'
+                },
+                {
+                    'order_id': '12348',
+                    'name': 'Geeta Sharma',
+                    'address': 'Shop No. 12, Market Road, Civil Lines',
+                    'city': 'Allahabad',
+                    'state': 'Uttar Pradesh',
+                    'pincode': '211001',
+                    'mobile': '9876543213'
+                },
+                {
+                    'order_id': '12349',
+                    'name': 'Rajesh Kumar Singh',
+                    'address': 'Village Rampur, Post Office Rampur',
+                    'city': 'Azamgarh',
+                    'state': 'Uttar Pradesh',
+                    'pincode': '276001',
+                    'mobile': '9876543214'
+                },
+                {
+                    'order_id': '12350',
+                    'name': 'Priya Patel',
+                    'address': 'C-15, Sector 5, Ravi Nagar Colony',
+                    'city': 'Kanpur',
+                    'state': 'Uttar Pradesh',
+                    'pincode': '208001',
+                    'mobile': '9876543215'
+                }
+            ];
+            
+            const ws = XLSX.utils.json_to_sheet(sampleData);
+            const wb = XLSX.utils.book_new();
+            XLSX.utils.book_append_sheet(wb, ws, "Orders");
+            
+            // Set column widths
+            ws['!cols'] = [
+                { wch: 10 },  // order_id
+                { wch: 25 },  // name
+                { wch: 40 },  // address
+                { wch: 15 },  // city
+                { wch: 20 },  // state
+                { wch: 10 },  // pincode
+                { wch: 15 }   // mobile
+            ];
+            
+            XLSX.writeFile(wb, 'sample_address_data.xlsx');
+            showStatus('✅ Sample file downloaded! Check your Downloads folder.', 'success');
+        });
         
         // File upload handlers
         uploadArea.addEventListener('click', () => fileInput.click());
